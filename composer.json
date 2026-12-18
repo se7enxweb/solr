@@ -1,10 +1,11 @@
 {
-    "name": "ibexa/solr",
+    "name": "se7enxweb/solr",
     "description": "Solr search engine implementation for Ibexa",
     "license": "(GPL-2.0-only or proprietary)",
     "type": "ibexa-bundle",
     "replace": {
-        "ezsystems/ezplatform-solr-search-engine": "*"
+        "ezsystems/ezplatform-solr-search-engine": "*",
+        "ibexa/solr": "*"
     },
     "authors": [
         {
@@ -13,7 +14,7 @@
         }
     ],
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.4",
         "ext-json": "*",
         "ext-xmlwriter": "*",
         "ibexa/core": "~6.0.x-dev",
