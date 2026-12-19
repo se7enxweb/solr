@@ -1,10 +1,11 @@
 {
-    "name": "ibexa/solr",
+    "name": "se7enxweb/solr",
     "description": "Solr search engine implementation for Ibexa",
     "license": "(GPL-2.0-only or proprietary)",
     "type": "ibexa-bundle",
     "replace": {
-        "ezsystems/ezplatform-solr-search-engine": "*"
+        "ezsystems/ezplatform-solr-search-engine": "*",
+        "ibexa/solr": "self.version"
     },
     "authors": [
         {
@@ -13,29 +14,24 @@
         }
     ],
     "require": {
-        "php": ">=8.3",
+        "php": ">=8.3 <8.8",
         "ext-json": "*",
         "ext-xmlwriter": "*",
-        "ibexa/core": "~5.0.x-dev",
         "netgen/query-translator": "^1.0.2",
-        "symfony/config": "^7.4",
-        "symfony/console": "^7.4",
-        "symfony/dependency-injection": "^7.4",
-        "symfony/framework-bundle": "^7.4",
-        "symfony/http-client": "^7.4",
-        "symfony/http-kernel": "^7.4"
+        "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
+        "se7enxweb/synergy": "~7.4.28"
     },
     "require-dev": {
-        "ibexa/code-style": "~2.3.1",
-        "ibexa/doctrine-migrations": "~5.0.x-dev",
-        "ibexa/doctrine-schema": "~5.0.x-dev",
-        "ibexa/rector": "~5.0.x-dev",
         "league/flysystem-memory": "^2.0.6 || ^3.0",
         "matthiasnoback/symfony-dependency-injection-test": "^5.0",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
         "phpunit/phpunit": "^9.6",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/doctrine-migrations": "^5.0.11.1",
+        "se7enxweb/doctrine-schema": "^5.0.11.1",
+        "se7enxweb/rector": "^5.0.11.1",
         "symfony/phpunit-bridge": "^7.4"
     },
     "autoload": {
@@ -50,9 +46,9 @@
         "psr-4": {
             "Ibexa\\Tests\\Bundle\\Solr\\": "tests/bundle/",
             "Ibexa\\Tests\\Solr\\": "tests/lib/",
-            "Ibexa\\Tests\\Integration\\Core\\": "vendor/ibexa/core/tests/integration/Core/",
-            "Ibexa\\Tests\\Core\\": "vendor/ibexa/core/tests/lib/",
-            "Ibexa\\Tests\\Bundle\\Core\\": "vendor/ibexa/core/tests/bundle/"
+            "Ibexa\\Tests\\Integration\\Core\\": "vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/",
+            "Ibexa\\Tests\\Core\\": "vendor/se7enxweb/exponential-platform-dxp-core/tests/lib/",
+            "Ibexa\\Tests\\Bundle\\Core\\": "vendor/se7enxweb/exponential-platform-dxp-core/tests/bundle/"
         }
     },
     "scripts": {
@@ -61,7 +57,7 @@
         "test": "phpunit --bootstrap tests/bootstrap.php -c phpunit.xml",
         "test-integration-solr": [
             "Composer\\Config::disableProcessTimeout",
-            "phpunit --bootstrap tests/bootstrap.php -c vendor/ibexa/core/phpunit-integration-legacy-solr.xml"
+            "phpunit --bootstrap tests/bootstrap.php -c vendor/se7enxweb/exponential-platform-dxp-core/phpunit-integration-legacy-solr.xml"
         ],
         "phpstan": "phpstan analyse"
     },

@@ -16,15 +16,15 @@ This config can be used to configure solr on Ibexa Cloud (Platform.sh) or elsewh
 The script should be executed from the Ibexa project root directory.
 
 Help (this text):
-./vendor/ibexa/solr/bin/generate-solr-config.sh --help
+./vendor/se7enxweb/solr/bin/generate-solr-config.sh --help
 
 Usage with Ibexa Cloud (arguments here can be skipped as they have default values):
-./vendor/ibexa/solr/bin/generate-solr-config.sh \\
+./vendor/se7enxweb/solr/bin/generate-solr-config.sh \\
   --destination-dir=.platform/configsets/solr8/conf \\
   --solr-version=8.11.1
 
 Usage with on-premise version of Solr:
-./vendor/ibexa/solr/bin/generate-solr-config.sh \\
+./vendor/se7enxweb/solr/bin/generate-solr-config.sh \\
   --destination-dir=/opt/solr/server/ibexa/template \\
   --solr-install-dir=/opt/solr
 
