@@ -19,25 +19,16 @@ class Aggregate extends SortClauseVisitor
     /**
      * Array of available visitors.
      *
-     * @var \Ibexa\Contracts\Solr\Query\SortClauseVisitor[]
+     * @var iterable<SortClauseVisitor>
      */
-    protected array $visitors = [];
+    protected iterable $visitors;
 
     /**
-     * Construct from optional visitor array.
-     *
-     * @param \Ibexa\Contracts\Solr\Query\SortClauseVisitor[] $visitors
+     * @param iterable<SortClauseVisitor> $visitors
      */
-    public function __construct(array $visitors = [])
+    public function __construct(iterable $visitors)
     {
-        foreach ($visitors as $visitor) {
-            $this->addVisitor($visitor);
-        }
-    }
-
-    public function addVisitor(SortClauseVisitor $visitor): void
-    {
-        $this->visitors[] = $visitor;
+        $this->visitors = $visitors;
     }
 
     /**
@@ -51,7 +42,7 @@ class Aggregate extends SortClauseVisitor
     /**
      * Map field value to a proper Solr representation.
      *
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotImplementedException
+     * @throws NotImplementedException
      */
     public function visit(SortClause $sortClause): string
     {
