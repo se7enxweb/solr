@@ -8,7 +8,6 @@
 namespace Ibexa\Solr\Query\Common\CriterionVisitor;
 
 use Ibexa\Contracts\Core\Repository\Exceptions\NotImplementedException;
-use Ibexa\Contracts\Core\Repository\Values\Content\Query\Criterion;
 use Ibexa\Contracts\Core\Repository\Values\Content\Query\CriterionInterface;
 use Ibexa\Contracts\Solr\Query\CriterionVisitor;
 
@@ -20,28 +19,18 @@ class Aggregate extends CriterionVisitor
     /**
      * Array of available visitors.
      *
-     * @var \Ibexa\Contracts\Solr\Query\CriterionVisitor[]
+     * @var iterable<CriterionVisitor>
      */
-    protected array $visitors = [];
+    protected iterable $visitors;
 
     /**
      * Construct from optional visitor array.
      *
-     * @param \Ibexa\Contracts\Solr\Query\CriterionVisitor[] $visitors
+     * @param iterable<CriterionVisitor> $visitors
      */
-    public function __construct(array $visitors = [])
+    public function __construct(iterable $visitors)
     {
-        foreach ($visitors as $visitor) {
-            $this->addVisitor($visitor);
-        }
-    }
-
-    /**
-     * Adds visitor.
-     */
-    public function addVisitor(CriterionVisitor $visitor): void
-    {
-        $this->visitors[] = $visitor;
+        $this->visitors = $visitors;
     }
 
     /**
@@ -53,10 +42,12 @@ class Aggregate extends CriterionVisitor
     }
 
     /**
-     * @throws \Ibexa\Contracts\Core\Repository\Exceptions\NotImplementedException
+     * @throws NotImplementedException
      */
-    public function visit(CriterionInterface $criterion, ?CriterionVisitor $subVisitor = null): string
-    {
+    public function visit(
+        CriterionInterface $criterion,
+        ?CriterionVisitor $subVisitor = null
+    ): string {
         foreach ($this->visitors as $visitor) {
             if ($visitor->canVisit($criterion)) {
                 return $visitor->visit($criterion, $this);
