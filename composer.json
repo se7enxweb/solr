@@ -19,7 +19,7 @@
         "ext-xmlwriter": "*",
         "netgen/query-translator": "^1.0.2",
         "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
-        "se7enxweb/synergy": "~7.4.28"
+        "se7enxweb/synergy": "~7.4.29"
     },
     "require-dev": {
         "league/flysystem-memory": "^2.0.6 || ^3.0",
