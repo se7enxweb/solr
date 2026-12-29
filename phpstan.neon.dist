@@ -1,8 +1,11 @@
 includes:
     - vendor/phpstan/phpstan-phpunit/extension.neon
     - vendor/phpstan/phpstan-symfony/extension.neon
-    - vendor/ibexa/phpstan/extension.neon
     - phpstan-baseline.neon
+
+rules:
+    - PHPStan\Rules\StrictCalls\DynamicCallOnStaticMethodsRule
+    - PHPStan\Rules\StrictCalls\DynamicCallOnStaticMethodsCallableRule
 
 parameters:
     level: 8
