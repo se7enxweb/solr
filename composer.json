@@ -52,9 +52,9 @@
         "psr-4": {
             "Ibexa\\Tests\\Bundle\\Solr\\": "tests/bundle/",
             "Ibexa\\Tests\\Solr\\": "tests/lib/",
-            "Ibexa\\Tests\\Integration\\Core\\": "vendor/ibexa/core/tests/integration/Core/",
-            "Ibexa\\Tests\\Core\\": "vendor/ibexa/core/tests/lib/",
-            "Ibexa\\Tests\\Bundle\\Core\\": "vendor/ibexa/core/tests/bundle/"
+            "Ibexa\\Tests\\Integration\\Core\\": "vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/",
+            "Ibexa\\Tests\\Core\\": "vendor/se7enxweb/exponential-platform-dxp-core/tests/lib/",
+            "Ibexa\\Tests\\Bundle\\Core\\": "vendor/se7enxweb/exponential-platform-dxp-core/tests/bundle/"
         }
     },
     "scripts": {
@@ -63,7 +63,7 @@
         "test": "phpunit --bootstrap tests/bootstrap.php -c phpunit.xml",
         "test-integration-solr": [
             "Composer\\Config::disableProcessTimeout",
-            "phpunit --bootstrap tests/bootstrap.php -c vendor/ibexa/core/phpunit-integration-legacy-solr.xml"
+            "phpunit --bootstrap tests/bootstrap.php -c vendor/se7enxweb/exponential-platform-dxp-core/phpunit-integration-legacy-solr.xml"
         ],
         "phpstan": "phpstan analyse"
     },
