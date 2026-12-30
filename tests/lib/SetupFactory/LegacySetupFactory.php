@@ -7,15 +7,15 @@
 
 namespace Ibexa\Tests\Solr\SetupFactory;
 
-use Doctrine\DBAL\Connection;
 use Ibexa\Bundle\Solr\DependencyInjection\IbexaSolrExtension;
 use Ibexa\Contracts\Core\Persistence\Content\Handler;
 use Ibexa\Contracts\Core\Repository\Repository;
+use Ibexa\Contracts\Core\Search\Content\IndexerGateway;
 use Ibexa\Contracts\Core\Test\Repository\SetupFactory\Legacy as CoreLegacySetupFactory;
 use Ibexa\Core\Base\Container\Compiler\Search\AggregateFieldValueMapperPass;
 use Ibexa\Core\Base\Container\Compiler\Search\FieldRegistryPass;
 use Ibexa\Core\Base\ServiceContainer;
-use Ibexa\Core\Persistence\Legacy\Content\Gateway as ContentGateway;
+use Ibexa\Core\Search\Legacy\Content\IndexerGateway as LegacyIndexerGateway;
 use Ibexa\Solr\Container\Compiler;
 use Ibexa\Solr\Gateway\UpdateSerializerInterface;
 use Ibexa\Solr\Handler as SolrSearchHandler;
@@ -32,6 +32,8 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 class LegacySetupFactory extends CoreLegacySetupFactory
 {
     public const array CONFIGURATION_FILES_MAP = SolrTestContainerBuilder::CONFIGURATION_FILES_MAP;
+
+    private const int INDEXED_AT_ONCE = 1000;
 
     private readonly SolrTestContainerBuilder $containerBuilder;
 
@@ -108,12 +110,15 @@ class LegacySetupFactory extends CoreLegacySetupFactory
         return $searchHandler;
     }
 
-    private function getDatabaseConnection(ServiceContainer $serviceContainer): Connection
+    /**
+     * Lists the content to index as the command "ibexa:reindex" does, on every database.
+     */
+    private function getIndexerGateway(ServiceContainer $serviceContainer): IndexerGateway
     {
-        /** @var Connection $connection */
-        $connection = $serviceContainer->get('ibexa.persistence.connection');
+        /** @var IndexerGateway $gateway */
+        $gateway = $serviceContainer->get(LegacyIndexerGateway::class);
 
-        return $connection;
+        return $gateway;
     }
 
     /**
@@ -124,19 +129,12 @@ class LegacySetupFactory extends CoreLegacySetupFactory
         $serviceContainer = $this->getServiceContainer();
         $contentHandler = $this->getPersistenceContentHandler($serviceContainer);
         $searchHandler = $this->getSearchHandler($serviceContainer);
-        $connection = $this->getDatabaseConnection($serviceContainer);
-
-        $query = $connection->createQueryBuilder();
-        $query
-            ->select('id')
-            ->from(ContentGateway::CONTENT_ITEM_TABLE);
-
-        $contentIds = array_map('intval', $query->executeQuery()->fetchFirstColumn());
-
-        $contentItems = $contentHandler->loadContentList($contentIds);
+        $gateway = $this->getIndexerGateway($serviceContainer);
 
         $searchHandler->purgeIndex();
-        $searchHandler->bulkIndexContent($contentItems);
+        foreach ($gateway->getAllContent(self::INDEXED_AT_ONCE) as $contentIds) {
+            $searchHandler->bulkIndexContent($contentHandler->loadContentList(array_map('intval', $contentIds)));
+        }
         $searchHandler->commit();
     }
 
