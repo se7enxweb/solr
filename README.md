@@ -11,6 +11,8 @@
 - PHP >=8.3 <8.8.
 - Versions continue upstream's numbering with a fourth position: upstream 5.0.11 is followed by 5.0.11.1,
   5.0.11.2 and so on, so a 7x release always sorts above the upstream release it replaces.
+- Searching for a content name on Solr takes accents into account, as PostgreSQL does, while the usual collations of
+  MySQL and MariaDB ignore them: `uber*` finds "Über uns" on MariaDB, but not on Solr.
 
 ```bash
 composer require se7enxweb/solr:^5.0.11.1
