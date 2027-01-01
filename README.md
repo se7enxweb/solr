@@ -42,6 +42,11 @@ To contribute to this bundle, make sure to run both unit and integration tests (
     php -d memory_limit=-1 vendor/bin/phpunit --bootstrap tests/bootstrap.php -vc vendor/ibexa/core/phpunit-integration-legacy-solr.xml
     ```
 
+## Accents in name searches
+
+Searching for a content name on Solr takes accents into account, as PostgreSQL does, while the usual collations of
+MySQL and MariaDB ignore them: `uber*` finds "Über uns" on MariaDB, but not on Solr.
+
 ## COPYRIGHT
 
 Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
